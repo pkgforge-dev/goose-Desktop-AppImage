@@ -6,7 +6,7 @@ ARCH=$(uname -m)
 
 echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
-pacman -Syu --noconfirm patchelf libnss_nis nss-mdns nss
+pacman -Syu --noconfirm patchelf libnss_nis nss-mdns nss imagemagick
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
@@ -35,3 +35,7 @@ mv -f ./AppDir/lib/goose/* ./AppDir/bin/
 rm -rf ./AppDir/lib
 
 rm -f ./AppDir/bin/goose
+
+# The bundled pixmap is 1024x1024; use a 512x512 copy for the AppImage icon.
+magick ./AppDir/share/pixmaps/goose.png -resize 512x512! -depth 8 -strip \
+	-define png:compression-level=9 ./AppDir/share/pixmaps/goose.png
